@@ -1,0 +1,58 @@
+schema_version: 1
+
+context:
+  version: "3.1.0"
+
+package:
+  name: jupyterlab_code_formatter
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/j/jupyterlab_code_formatter/jupyterlab_code_formatter-${{ version }}.tar.gz
+  sha256: 6d28a0f7e1a7013f35e1c7f47c09e21f56a2947e5760a5abbb792696fdb27023
+
+build:
+  number: 1
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - hatchling >=1.5.0
+    - hatch-nodejs-version >=0.3.2
+    - hatch-jupyter-builder >=0.5
+    - jupyterlab >=4.0.0,<5
+  run:
+    - python >=${{ python_min }}
+    - jupyter_server >=2.4.0,<3
+    - packaging
+
+tests:
+  - python:
+      imports:
+        - jupyterlab_code_formatter
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+  - package_contents:
+      files:
+        - etc/jupyter/jupyter_server_config.d/jupyterlab_code_formatter.json
+        - share/jupyter/labextensions/jupyterlab_code_formatter/install.json
+        - share/jupyter/labextensions/jupyterlab_code_formatter/package.json
+        - share/jupyter/labextensions/jupyterlab_code_formatter/static/remoteEntry.*.js
+
+about:
+  homepage: https://github.com/jupyterlab-contrib/jupyterlab_code_formatter
+  repository: https://github.com/jupyterlab-contrib/jupyterlab_code_formatter
+  license: MIT
+  license_file: LICENSE
+  summary: A universal code formatter for JupyterLab.
+
+extra:
+  recipe-maintainers:
+    - krassowski
+    - dbast
+    - xhochy
